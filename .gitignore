@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.tmp-*
+*.log
+
+# Исходники лаунчера ведутся локально; здесь публикуются только
+# README, CHANGELOG, updates.json и docs/
