@@ -1,0 +1,38 @@
+# Конфигурация сервера активации ArtLauncher (Cloudflare Worker)
+#
+# Деплой через скрипт (делает всё за вас, включая KV и секрет):
+#   node tools\deploy-server.cjs
+#
+# Или вручную:
+#   set PATH=%CD%\.tools\shim;%PATH%
+#   node .tools\npm-global\node_modules\wrangler\bin\wrangler.js whoami
+#   node .tools\npm-global\node_modules\wrangler\bin\wrangler.js kv namespace create ARTLAUNCHER_LICENSES
+#   node .tools\npm-global\node_modules\wrangler\bin\wrangler.js secret put ARTLAUNCHER_LICENSE_SECRET
+#   node .tools\npm-global\node_modules\wrangler\bin\wrangler.js deploy
+
+name = "artlauncher-activation"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Git-интеграция Cloudflare (Workers & Pages -> Import a Git repository):
+#   репозиторий : Art1Night/artlauncher
+#   Root directory : server
+#   Deploy command : npx wrangler deploy
+#
+# Переменные задаются в настройках Worker (Settings -> Variables and Secrets),
+# в репозиторий они НЕ попадают:
+#   ARTLAUNCHER_LICENSE_SECRET  (secret) — секрет из docs/LICENSING.md
+#   ARTLAUNCHER_MAX_DEVICES     (text)   — по умолчанию 2
+#
+# KV: Bindings -> Add -> KV namespace -> Variable name: LICENSES
+
+[vars]
+ARTLAUNCHER_MAX_DEVICES = "2"
+
+# Привяжите KV-пространство (id печатает `kv namespace create`).
+# Без него сервер проверяет коды, но не хранит привязку устройств,
+# облако, друзей и присутствие.
+#
+# [[kv_namespaces]]
+# binding = "LICENSES"
+# id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
