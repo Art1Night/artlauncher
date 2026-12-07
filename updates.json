@@ -1,15 +1,15 @@
 {
-  "version": "0.3.0",
-  "releasedAt": "2026-12-07T16:49:56.750Z",
-  "url": "https://github.com/Art1Night/artlauncher/releases/download/v0.3.0/ArtLauncher-0.3.0-win-x64.zip",
-  "sha256": "02dfcfc45157e05a67acb93858699273f289c5d6be730f9c8a3a13e78801e590",
-  "size": 118008412,
+  "version": "0.3.1",
+  "releasedAt": "2026-12-07T16:57:32.869Z",
+  "url": "https://github.com/Art1Night/artlauncher/releases/download/v0.3.1/ArtLauncher-0.3.1-win-x64.zip",
+  "sha256": "c86ca1adc339633945a23b55c7ddadefc9458f8bee40e2a7300e6497b4b150f9",
+  "size": 118008700,
   "notes": [
     "Обновление"
   ],
   "history": [
     {
-      "version": "0.3.0",
+      "version": "0.3.1",
       "date": "2026-12-07",
       "notes": [
         "Обновление"
